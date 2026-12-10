@@ -25,8 +25,8 @@ class CUSUM:
         Number of initial points used to estimate the mean and standard deviation.
     """
 
-    def __init__(self, threshold: float = 5.0, drift: float = 0.5, baseline: int = 30):
-        if threshold <= 0:
+        def __init__(self, threshold: float = 10.0, drift: float = 0.5, baseline: int = 50):
+            if threshold <= 0:
             raise ValueError("threshold must be positive")
         if drift < 0:
             raise ValueError("drift must be non-negative")
@@ -80,5 +80,5 @@ if __name__ == "__main__":
         rng.normal(3, 1, 200),
         rng.normal(-1, 1, 200),
     ])
-    detector = CUSUM(threshold=5.0, drift=0.5, baseline=30)
+        detector = CUSUM(threshold=10.0, drift=0.5, baseline=50)
     print("Detected change points:", detector.detect(data))
