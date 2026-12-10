@@ -1,4 +1,3 @@
-#CUSUM CHANGE POINT DETECTOR
 """CUSUM change point detector.
 
 A two-sided cumulative sum detector for shifts in the mean of a series.
@@ -24,8 +23,9 @@ class CUSUM:
     baseline : int
         Number of initial points used to estimate the mean and standard deviation.
     """
+
     def __init__(self, threshold: float = 10.0, drift: float = 0.5, baseline: int = 50):
-            if threshold <= 0:
+        if threshold <= 0:
             raise ValueError("threshold must be positive")
         if drift < 0:
             raise ValueError("drift must be non-negative")
@@ -35,7 +35,7 @@ class CUSUM:
         self.drift = drift
         self.baseline = baseline
 
-def detect(self, series) -> list[int]:
+    def detect(self, series) -> list[int]:
         """Return a list of indices where change points were detected."""
         x = np.asarray(series, dtype=float)
         n = len(x)
@@ -79,5 +79,5 @@ if __name__ == "__main__":
         rng.normal(3, 1, 200),
         rng.normal(-1, 1, 200),
     ])
-        detector = CUSUM(threshold=10.0, drift=0.5, baseline=50)
+    detector = CUSUM()
     print("Detected change points:", detector.detect(data))
