@@ -24,8 +24,7 @@ class CUSUM:
     baseline : int
         Number of initial points used to estimate the mean and standard deviation.
     """
-
-        def __init__(self, threshold: float = 10.0, drift: float = 0.5, baseline: int = 50):
+    def __init__(self, threshold: float = 10.0, drift: float = 0.5, baseline: int = 50):
             if threshold <= 0:
             raise ValueError("threshold must be positive")
         if drift < 0:
@@ -36,7 +35,7 @@ class CUSUM:
         self.drift = drift
         self.baseline = baseline
 
-    def detect(self, series) -> list[int]:
+def detect(self, series) -> list[int]:
         """Return a list of indices where change points were detected."""
         x = np.asarray(series, dtype=float)
         n = len(x)
