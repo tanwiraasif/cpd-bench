@@ -23,8 +23,6 @@ def test_detects_mean_shift():
     assert len(cps) >= 1
     # The first detection should land close to the true change at index 200.
     assert 195 <= cps[0] <= 230
-
-
 def test_no_change_gives_few_alarms():
     rng = np.random.default_rng(1)
     data = rng.normal(0, 1, 400)
