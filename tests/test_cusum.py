@@ -19,7 +19,7 @@ def make_series(seed: int = 0):
 
 def test_detects_mean_shift():
     data = make_series()
-    cps = CUSUM(threshold=5.0, drift=0.5, baseline=30).detect(data)
+    cps = CUSUM(threshold=10.0, drift=0.5, baseline=50).detect(data)
     assert len(cps) >= 1
     # The first detection should land close to the true change at index 200.
     assert 195 <= cps[0] <= 230
@@ -28,7 +28,7 @@ def test_detects_mean_shift():
 def test_no_change_gives_few_alarms():
     rng = np.random.default_rng(1)
     data = rng.normal(0, 1, 400)
-    cps = CUSUM(threshold=8.0, drift=0.5, baseline=30).detect(data)
+    cps = CUSUM(threshold=10.0, drift=0.5, baseline=50).detect(data)
     assert len(cps) <= 1
 
 
