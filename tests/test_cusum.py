@@ -2,6 +2,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 # Make the src folder importable when running tests from the repo root.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -23,6 +24,8 @@ def test_detects_mean_shift():
     assert len(cps) >= 1
     # The first detection should land close to the true change at index 200.
     assert 195 <= cps[0] <= 230
+
+
 def test_no_change_gives_few_alarms():
     rng = np.random.default_rng(1)
     data = rng.normal(0, 1, 400)
@@ -35,8 +38,6 @@ def test_short_series_returns_empty():
 
 
 def test_invalid_parameters_raise():
-    import pytest
-
     with pytest.raises(ValueError):
         CUSUM(threshold=-1)
     with pytest.raises(ValueError):
